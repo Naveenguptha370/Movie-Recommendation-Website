@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero container">
+  <div><span class="eyebrow"><span class="live-dot"></span> What everyone's talking about</span><h1>Trending this week</h1><p>The films finding new fans right now. Pick one and make tonight a movie night.</p></div>
+  <div class="page-hero-mark"><i class="fa-solid fa-arrow-trend-up"></i></div>
+</section>
+<section class="section container">
+  <div class="section-heading"><div><span class="eyebrow">Updated from your collection</span><h2>Popular right now</h2></div><a class="text-link" href="{{ url_for('discover_page') }}">Browse all movies <i class="fa-solid fa-arrow-right"></i></a></div>
+  <div class="movie-grid" data-movie-grid data-feed="trending">
+    <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+  </div>
+</section>
+{% endblock %}

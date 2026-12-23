@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="empty-page container">
+  <div class="empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+  <span class="eyebrow">A brief intermission</span>
+  <h1>We hit a snag.</h1>
+  <p>{{ message }}</p>
+  <a class="button button-primary" href="{{ url_for('home_page') }}">Back to CineMatch</a>
+</section>
+{% endblock %}

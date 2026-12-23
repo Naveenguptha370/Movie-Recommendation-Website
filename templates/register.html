@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-layout container">
+  <div class="auth-aside">
+    <span class="eyebrow">Your movie life, upgraded</span>
+    <h1>Make room for more great stories.</h1>
+    <p>Create your free account. Save films for later, tell us what you love, and get a better answer to “what should we watch?”</p>
+    <ul class="benefit-list"><li><i class="fa-solid fa-check"></i> A watchlist that goes wherever you do</li><li><i class="fa-solid fa-check"></i> Recommendations shaped by your taste</li><li><i class="fa-solid fa-check"></i> Your personal movie ratings and history</li></ul>
+  </div>
+  <div class="auth-card">
+    <span class="eyebrow">Free forever</span><h2>Create your account</h2><p class="muted">A few details and you're in.</p>
+    <form data-auth-form data-auth-action="register">
+      <label for="register-username">Username</label>
+      <input id="register-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="40" pattern="[A-Za-z0-9_]+" required placeholder="movie_fan">
+      <span class="field-hint">3–40 letters, numbers, or underscores.</span>
+      <label for="register-email">Email</label>
+      <input id="register-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="register-password">Password</label>
+      <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="10" required placeholder="At least 10 characters">
+      <button class="button button-primary button-block" type="submit">Create account <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="auth-switch">Already have an account? <a href="{{ url_for('login_page') }}">Sign in</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

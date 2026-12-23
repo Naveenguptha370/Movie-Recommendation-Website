@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="empty-page container">
+  <div class="empty-icon"><i class="fa-solid fa-ticket"></i></div>
+  <span class="eyebrow">Looks like this scene got cut</span>
+  <h1>That page isn't here.</h1>
+  <p>The link may be old, or the movie may have left the theater.</p>
+  <a class="button button-primary" href="{{ url_for('home_page') }}">Back to CineMatch</a>
+</section>
+{% endblock %}

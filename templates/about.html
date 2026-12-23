@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero container">
+  <div><span class="eyebrow">A better way to choose</span><h1>Movies bring us together.</h1><p>CineMatch helps every movie lover spend less time browsing and more time getting lost in a good story.</p></div>
+  <div class="page-hero-mark"><i class="fa-solid fa-heart"></i></div>
+</section>
+<section class="section container about-grid">
+  <article class="about-card"><span class="feature-icon"><i class="fa-solid fa-compass"></i></span><h2>Find your next favorite</h2><p>Explore a curated collection, browse by genre, search for a title, or see what's trending right now.</p></article>
+  <article class="about-card"><span class="feature-icon"><i class="fa-solid fa-bookmark"></i></span><h2>Keep your movie list</h2><p>Save movies to your personal watchlist and come back to them whenever you're ready.</p></article>
+  <article class="about-card"><span class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><h2>Get picks that fit</h2><p>Recommendations use your favorite genres and the ratings, saves, and films you've explored.</p></article>
+</section>
+<section class="feature-band"><div class="container feature-band-inner"><div><span class="eyebrow">Powered by thoughtful discovery</span><h2>Good stories find their people.</h2><p>Movie facts and artwork can be enriched with TMDB when an API key is configured. Your CineMatch account data stays in the app's SQLite database.</p></div><a class="button button-primary" href="{{ url_for('discover_page') }}">Start exploring <i class="fa-solid fa-arrow-right"></i></a></div></section>
+{% endblock %}

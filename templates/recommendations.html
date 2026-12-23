@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero container">
+  <div><span class="eyebrow"><i class="fa-solid fa-sparkles"></i> A little more your kind of movie</span><h1>Picked for you</h1><p>Suggestions shaped by your favorite genres, ratings, watchlist, and movie history.</p></div>
+  <div class="page-hero-mark"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+</section>
+<section class="section container">
+  <div class="recommendation-note"><i class="fa-solid fa-circle-info"></i> These picks use your saved preferences and activity, with popular films as a fallback while your profile is new.</div>
+  <div class="movie-grid" data-movie-grid data-feed="recommendations">
+    <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+  </div>
+</section>
+{% endblock %}

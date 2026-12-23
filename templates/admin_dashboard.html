@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero container">
+  <div><span class="eyebrow">CineMatch controls</span><h1>Admin dashboard</h1><p>Manage the movie collection and keep an eye on your community.</p></div>
+  <div class="page-hero-mark"><i class="fa-solid fa-sliders"></i></div>
+</section>
+<section class="section container">
+  <div class="admin-stats" data-admin-stats><div class="stat-card"><span>Members</span><strong>—</strong></div><div class="stat-card"><span>Movies</span><strong>—</strong></div><div class="stat-card"><span>Watchlist saves</span><strong>—</strong></div><div class="stat-card"><span>Ratings</span><strong>—</strong></div></div>
+  <div class="admin-columns">
+    <div class="settings-card">
+      <span class="eyebrow">Collection</span><h2>Add a movie</h2>
+      <form data-admin-movie-form>
+        <label for="admin-title">Title</label><input id="admin-title" name="title" required>
+        <label for="admin-overview">Overview</label><textarea id="admin-overview" name="overview" rows="3"></textarea>
+        <div class="form-row"><div><label for="admin-date">Release date</label><input id="admin-date" name="release_date" type="date"></div><div><label for="admin-runtime">Runtime (minutes)</label><input id="admin-runtime" name="runtime" type="number" min="1"></div></div>
+        <div class="form-row"><div><label for="admin-rating">Rating out of 10</label><input id="admin-rating" name="rating" type="number" min="0" max="10" step=".1" value="0"></div><div><label for="admin-popularity">Popularity</label><input id="admin-popularity" name="popularity" type="number" min="0" step=".1" value="0"></div></div>
+        <label for="admin-genre">Genres (comma separated)</label><input id="admin-genre" name="genre" placeholder="Drama, Mystery">
+        <label for="admin-poster">Poster URL</label><input id="admin-poster" name="poster_url" type="url">
+        <button class="button button-primary" type="submit">Add movie <i class="fa-solid fa-plus"></i></button>
+      </form>
+    </div>
+    <div class="settings-card">
+      <span class="eyebrow">Community</span><h2>Members</h2>
+      <div class="admin-users" data-admin-users><p class="muted">Loading members...</p></div>
+    </div>
+  </div>
+  <div class="section-heading admin-list-heading"><div><span class="eyebrow">Your catalog</span><h2>Manage movies</h2></div></div>
+  <div class="admin-movie-list" data-admin-movies><p class="muted">Loading movies...</p></div>
+</section>
+{% endblock %}

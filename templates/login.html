@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-layout container">
+  <div class="auth-aside">
+    <span class="eyebrow">Welcome to the good part</span>
+    <h1>Your next favorite is waiting.</h1>
+    <p>Sign in to pick up where you left off, revisit your watchlist, and get recommendations that feel like you.</p>
+    <div class="auth-quote"><i class="fa-solid fa-quote-left"></i><p>So many movies, so little time. Let's make it count.</p><span>— Every movie lover</span></div>
+  </div>
+  <div class="auth-card">
+    <span class="eyebrow">Your seat is saved</span><h2>Welcome back</h2><p class="muted">Sign in to your CineMatch account.</p>
+    <form data-auth-form data-auth-action="login">
+      <label for="login-identity">Username or email</label>
+      <input id="login-identity" name="username" type="text" autocomplete="username" required placeholder="you@example.com">
+      <label for="login-password">Password</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+      <label class="check-row"><input type="checkbox" name="remember"><span>Keep me signed in</span></label>
+      <button class="button button-primary button-block" type="submit">Sign in <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="auth-switch">New to CineMatch? <a href="{{ url_for('register_page') }}">Create your account</a></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

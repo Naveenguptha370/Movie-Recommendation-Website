@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero container">
+  <div><span class="eyebrow">Your CineMatch corner</span><h1>Your profile</h1><p>Tell us what you love. We'll bring better movie picks your way.</p></div>
+  <div class="page-hero-mark"><i class="fa-solid fa-user-astronaut"></i></div>
+</section>
+<section class="section container profile-layout">
+  <div class="profile-card">
+    <div class="profile-avatar">{{ current_user.username[:1]|upper }}</div>
+    <h2>{{ current_user.username }}</h2><p class="muted">{{ current_user.email }}</p>
+    <div class="profile-stats" data-profile-stats><span><strong>—</strong>Saved</span><span><strong>—</strong>Ratings</span><span><strong>—</strong>Views</span></div>
+    <button class="button button-outline button-block" type="button" data-logout>Sign out</button>
+  </div>
+  <div class="settings-card">
+    <span class="eyebrow">Make it personal</span><h2>Your movie preferences</h2><p class="muted">Choose genres you gravitate toward. You can change these whenever your mood does.</p>
+    <form data-profile-form>
+      <label for="profile-username">Username</label>
+      <input id="profile-username" name="username" type="text" value="{{ current_user.username }}" minlength="3" maxlength="40" required>
+      <label for="profile-language">Preferred language</label>
+      <input id="profile-language" name="preferred_language" type="text" value="en" maxlength="5" aria-describedby="language-hint">
+      <span id="language-hint" class="field-hint">Language code, for example en or en-US.</span>
+      <fieldset class="genre-fieldset"><legend>Favorite genres</legend>
+        <div class="genre-choice-grid">
+          {% for genre in ["Action", "Adventure", "Animation", "Comedy", "Crime", "Drama", "Family", "Fantasy", "Horror", "Mystery", "Romance", "Science Fiction", "Thriller"] %}
+            <label class="genre-choice"><input type="checkbox" name="favorite_genres" value="{{ genre }}"><span>{{ genre }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <button class="button button-primary" type="submit">Save preferences <i class="fa-solid fa-check"></i></button>
+    </form>
+  </div>
+</section>
+{% endblock %}

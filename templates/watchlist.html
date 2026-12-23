@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero container">
+  <div><span class="eyebrow">Your personal cinema queue</span><h1>My watchlist</h1><p>All the films you've saved for a future movie night.</p></div>
+  <div class="page-hero-mark"><i class="fa-solid fa-bookmark"></i></div>
+</section>
+<section class="section container">
+  <div class="movie-grid" data-movie-grid data-feed="watchlist">
+    <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+  </div>
+</section>
+{% endblock %}

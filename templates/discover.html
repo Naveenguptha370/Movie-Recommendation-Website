@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero container">
+  <div>
+    <span class="eyebrow">Your movie night, sorted</span>
+    <h1>{{ page_title }}</h1>
+    <p>Explore a hand-picked world of stories. Filter by mood, year, or rating to find your next favorite.</p>
+  </div>
+  <div class="page-hero-mark"><i class="fa-solid fa-film"></i></div>
+</section>
+<section class="section container catalog-section">
+  <div class="catalog-toolbar">
+    <div class="catalog-search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" data-catalog-search placeholder="Search titles and stories..." aria-label="Search movies">
+    </div>
+    <div class="filter-group">
+      <label class="sr-only" for="genre-filter">Filter by genre</label>
+      <select id="genre-filter" data-filter-genre>
+        <option value="">All genres</option>
+        {% for genre in ["Action", "Adventure", "Animation", "Comedy", "Crime", "Drama", "Family", "Fantasy", "Horror", "Mystery", "Romance", "Science Fiction", "Thriller"] %}
+          <option value="{{ genre }}">{{ genre }}</option>
+        {% endfor %}
+      </select>
+      <label class="sr-only" for="year-filter">Filter by release year</label>
+      <input id="year-filter" type="number" min="1888" max="2100" data-filter-year placeholder="Year">
+      <label class="sr-only" for="sort-filter">Sort movies</label>
+      <select id="sort-filter" data-filter-sort>
+        <option value="popularity">Most popular</option>
+        <option value="rating">Top rated</option>
+        <option value="newest">Newest</option>
+        <option value="title">A–Z</option>
+      </select>
+    </div>
+  </div>
+  <div class="genre-pills" aria-label="Popular genres">
+    {% for genre in ["Drama", "Comedy", "Science Fiction", "Thriller", "Animation"] %}
+      <button class="genre-pill" type="button" data-genre-chip="{{ genre }}">{{ genre }}</button>
+    {% endfor %}
+    <button class="genre-pill" type="button" data-genre-chip="">All movies</button>
+  </div>
+  <div class="catalog-count" data-catalog-count></div>
+  <div class="movie-grid" data-movie-grid data-feed="catalog" data-initial-sort="{{ initial_sort or '' }}">
+    <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+  </div>
+  <div class="pagination" data-pagination></div>
+</section>
+{% endblock %}

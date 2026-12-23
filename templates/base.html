@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#0b0b0f">
+  <title>{{ page_title or "CineMatch" }} — CineMatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Main navigation">
+        <a class="brand" href="{{ url_for('home_page') }}" aria-label="CineMatch home">
+          <span class="brand-mark"><i class="fa-solid fa-clapperboard"></i></span>
+          <span>Cine<span class="brand-accent">Match</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="nav-links">
+          <a href="{{ url_for('home_page') }}" class="{{ 'active' if request.endpoint == 'home_page' else '' }}">Home</a>
+          <a href="{{ url_for('discover_page') }}" class="{{ 'active' if request.endpoint in ['discover_page', 'top_rated_page', 'genres_page'] else '' }}">Discover</a>
+          <a href="{{ url_for('trending_page') }}" class="{{ 'active' if request.endpoint == 'trending_page' else '' }}">Trending</a>
+          <a href="{{ url_for('top_rated_page') }}">Top rated</a>
+          <a href="{{ url_for('genres_page') }}">Genres</a>
+          {% if current_user.is_authenticated %}
+            <a href="{{ url_for('recommendations_page') }}">For you</a>
+            <a href="{{ url_for('watchlist_page') }}">Watchlist</a>
+            <a class="mobile-nav-item" href="{{ url_for('profile_page') }}">Profile</a>
+            {% if current_user.is_admin %}
+              <a class="mobile-nav-item" href="{{ url_for('admin_page') }}">Admin dashboard</a>
+            {% endif %}
+          {% else %}
+            <a class="mobile-nav-item" href="{{ url_for('login_page') }}">Login</a>
+            <a class="mobile-nav-item" href="{{ url_for('register_page') }}">Register</a>
+          {% endif %}
+          <a href="{{ url_for('about_page') }}">About</a>
+        </div>
+        <div class="nav-actions">
+          <form class="nav-search" action="{{ url_for('discover_page') }}" role="search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" name="q" placeholder="Find a movie" aria-label="Search movies">
+          </form>
+          {% if current_user.is_authenticated %}
+            <a class="avatar-link" href="{{ url_for('profile_page') }}" aria-label="Your profile">
+              <span class="avatar">{{ current_user.username[:1]|upper }}</span>
+            </a>
+          {% else %}
+            <a class="button button-small button-outline" href="{{ url_for('login_page') }}">Sign in</a>
+            <a class="button button-small button-primary desktop-register" href="{{ url_for('register_page') }}">Join free</a>
+          {% endif %}
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand footer-brand" href="{{ url_for('home_page') }}">
+          <span class="brand-mark"><i class="fa-solid fa-clapperboard"></i></span>
+          <span>Cine<span class="brand-accent">Match</span></span>
+        </a>
+        <p>Good stories find their people.</p>
+        <div class="footer-links">
+          <a href="{{ url_for('about_page') }}">About</a>
+          <a href="{{ url_for('discover_page') }}">Explore movies</a>
+          <a href="{{ url_for('register_page') }}">Join CineMatch</a>
+        </div>
+        <span class="copyright">© {{ now_year }} CineMatch</span>
+      </div>
+    </footer>
+  </div>
+  <div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/movies.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/recommendations.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
