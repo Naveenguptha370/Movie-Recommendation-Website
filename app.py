@@ -30,10 +30,15 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from blueprints.health_api import health_bp
 from config import Config
 from database import db
 from models import Movie, User, UserPreference, UserRating, ViewingHistory, Watchlist
+from security.headers import register_security_headers
 from seed_data import seed_movies
+from services.db_profiler import QueryProfiler
+from services.error_service import register_error_handlers
+from services.logging_service import configure_logging
 from services.movie_service import MovieService, TMDBError
 from services.recommendation_service import recommend_movies
 
@@ -51,11 +56,16 @@ def create_app(test_config=None):
 
     app.config["SESSION_PROTECTION"] = "strong"
     os.makedirs(app.instance_path, exist_ok=True)
+    configure_logging(app)
+    register_security_headers(app)
     db.init_app(app)
+    QueryProfiler().init_app(app, db)
     login_manager.init_app(app)
     csrf.init_app(app)
     migrate.init_app(app, db)
     login_manager.login_view = "login_page"
+    app.register_blueprint(health_bp)
+    register_error_handlers(app)
 
     @login_manager.unauthorized_handler
     def unauthorized():
