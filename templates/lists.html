@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/a11y.css') }}">
+
+<section class="container cm-page-header">
+  <div class="cm-page-header-row">
+    <div>
+      <h1 class="cm-page-title">Favorites & Custom Lists</h1>
+      <p class="cm-page-subtitle">Organize films into themed lists and export your watchlist anytime.</p>
+    </div>
+    <a class="button button-outline" href="/api/watchlist/export.csv">Export Watchlist CSV</a>
+  </div>
+</section>
+
+<section class="container cm-split-layout" style="padding-bottom: 3rem;">
+  <div class="cm-stack">
+    <article class="cm-panel">
+      <div class="cm-panel-header">
+        <h2 class="cm-panel-title">Your Custom Lists</h2>
+      </div>
+      <div id="custom-lists-container"></div>
+    </article>
+
+    <article class="cm-panel">
+      <div class="cm-panel-header">
+        <h2 class="cm-panel-title">Favorited Movies</h2>
+      </div>
+      <div id="favorites-container"></div>
+    </article>
+  </div>
+
+  <aside class="cm-panel">
+    <h2 class="cm-panel-title">Create New List</h2>
+    <form id="create-list-form" class="cm-stack" style="margin-top: 1rem;">
+      <div>
+        <label for="list-name">List Name</label>
+        <input id="list-name" name="name" class="input" required maxlength="80" placeholder="e.g., Rainy Day Classics">
+      </div>
+      <div>
+        <label for="list-desc">Description</label>
+        <textarea id="list-desc" name="description" class="input" rows="3" maxlength="500" placeholder="What connects these films?"></textarea>
+      </div>
+      <label class="cm-row">
+        <input type="checkbox" id="list-public" name="is_public">
+        <span>Make list public</span>
+      </label>
+      <button type="submit" class="button button-primary">Create List</button>
+    </form>
+  </aside>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/a11y.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lists.js') }}"></script>
+{% endblock %}
