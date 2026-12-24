@@ -1,0 +1,61 @@
+/* CineMatch Page-Specific Styles: Dashboard, Collections, Reviews, and Analytics */
+
+.cm-chart-box {
+  width: 100%;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cm-bar-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 48px;
+  align-items: center;
+  gap: var(--cm-space-3);
+  margin-bottom: var(--cm-space-2);
+  font-size: 0.88rem;
+}
+
+.cm-bar-track {
+  height: 10px;
+  background: var(--cm-bg-elevated);
+  border-radius: var(--cm-radius-pill);
+  overflow: hidden;
+}
+
+.cm-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cm-accent), #ff5c66);
+  border-radius: var(--cm-radius-pill);
+}
+
+.cm-collection-card {
+  background: var(--cm-bg-surface);
+  border: 1px solid var(--cm-border-subtle);
+  border-left: 4px solid var(--cm-accent);
+  border-radius: var(--cm-radius-md);
+  padding: var(--cm-space-5);
+}
+
+.cm-review-card {
+  background: var(--cm-bg-elevated);
+  border: 1px solid var(--cm-border-subtle);
+  border-radius: var(--cm-radius-md);
+  padding: var(--cm-space-4);
+}
+
+.cm-spoiler-blur {
+  filter: blur(6px);
+  transition: filter var(--cm-transition-fast);
+  cursor: pointer;
+}
+
+.cm-spoiler-blur.is-revealed {
+  filter: none;
+}
+
+.cm-notif-unread {
+  border-left: 3px solid var(--cm-info);
+  padding-left: var(--cm-space-3);
+}
