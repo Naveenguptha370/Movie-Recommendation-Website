@@ -1,0 +1,44 @@
+/* CineMatch Design Tokens — Dark Cinema Palette & Typography Scale */
+
+:root {
+  --cm-bg-canvas: #0b0b0f;
+  --cm-bg-surface: #14141c;
+  --cm-bg-elevated: #1c1c28;
+  --cm-bg-hover: #242435;
+  --cm-border-subtle: rgba(255, 255, 255, 0.08);
+  --cm-border-strong: rgba(255, 255, 255, 0.16);
+
+  --cm-text-primary: #f5f5f7;
+  --cm-text-secondary: #b4b6c4;
+  --cm-text-muted: #7d8094;
+
+  --cm-accent: #e50914;
+  --cm-accent-hover: #f6121d;
+  --cm-accent-soft: rgba(229, 9, 20, 0.15);
+  --cm-gold: #f5c518;
+  --cm-success: #22c55e;
+  --cm-info: #38bdf8;
+  --cm-warning: #f59e0b;
+  --cm-danger: #ef4444;
+
+  --cm-radius-sm: 6px;
+  --cm-radius-md: 12px;
+  --cm-radius-lg: 18px;
+  --cm-radius-pill: 999px;
+
+  --cm-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --cm-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --cm-shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.65);
+
+  --cm-space-1: 0.25rem;
+  --cm-space-2: 0.5rem;
+  --cm-space-3: 0.75rem;
+  --cm-space-4: 1rem;
+  --cm-space-5: 1.5rem;
+  --cm-space-6: 2rem;
+  --cm-space-8: 3rem;
+
+  --cm-font-sans: "DM Sans", "Manrope", system-ui, -apple-system, sans-serif;
+  --cm-transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --cm-transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
