@@ -30,11 +30,18 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
+from blueprints.admin_api import admin_bp
 from blueprints.health_api import health_bp
+from blueprints.movies_api import movies_bp
+from blueprints.profile_api import profile_bp
+from blueprints.recommendations_api import recommendations_bp
+from blueprints.reviews_api import reviews_bp
+from blueprints.watchlist_api import watchlist_bp
 from config import Config
 from database import db
 from models import Movie, User, UserPreference, UserRating, ViewingHistory, Watchlist
 from security.headers import register_security_headers
+from security.rate_limiter import register_rate_limit_headers
 from seed_data import seed_movies
 from services.db_profiler import QueryProfiler
 from services.error_service import register_error_handlers
@@ -58,6 +65,7 @@ def create_app(test_config=None):
     os.makedirs(app.instance_path, exist_ok=True)
     configure_logging(app)
     register_security_headers(app)
+    register_rate_limit_headers(app)
     db.init_app(app)
     QueryProfiler().init_app(app, db)
     login_manager.init_app(app)
@@ -65,6 +73,12 @@ def create_app(test_config=None):
     migrate.init_app(app, db)
     login_manager.login_view = "login_page"
     app.register_blueprint(health_bp)
+    app.register_blueprint(movies_bp)
+    app.register_blueprint(watchlist_bp)
+    app.register_blueprint(reviews_bp)
+    app.register_blueprint(recommendations_bp)
+    app.register_blueprint(profile_bp)
+    app.register_blueprint(admin_bp)
     register_error_handlers(app)
 
     @login_manager.unauthorized_handler

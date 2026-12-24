@@ -9,7 +9,6 @@ from tests.conftest import register
 
 
 def test_admin_blueprint_analytics_bulk_audit_and_cache(app):
-    app.register_blueprint(admin_bp)
     with app.app_context():
         admin = User(
             username="superadmin",

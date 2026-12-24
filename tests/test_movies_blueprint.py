@@ -4,7 +4,6 @@ from blueprints.movies_api import movies_bp
 
 
 def test_movies_blueprint_v2_autocomplete_genres_collections_similar(app):
-    app.register_blueprint(movies_bp)
     client = app.test_client()
 
     v2 = client.get("/api/v2/movies?genre=Drama&min_rating=8.0&per_page=5")
