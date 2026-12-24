@@ -4,6 +4,9 @@ from models.analytics import (
     ViewingHistory,
 )
 from models.engagement import (
+    UserFavorite,
+    UserList,
+    UserListItem,
     UserRating,
     Watchlist,
 )
@@ -19,6 +22,9 @@ from models.user import (
 __all__ = [
     "Movie",
     "User",
+    "UserFavorite",
+    "UserList",
+    "UserListItem",
     "UserPreference",
     "UserRating",
     "ViewingHistory",
