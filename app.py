@@ -31,6 +31,7 @@ from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from blueprints.admin_api import admin_bp
+from blueprints.experiments_api import experiments_bp
 from blueprints.health_api import health_bp
 from blueprints.movies_api import movies_bp
 from blueprints.pages import pages_bp
@@ -38,6 +39,7 @@ from blueprints.profile_api import profile_bp
 from blueprints.recommendations_api import recommendations_bp
 from blueprints.reviews_api import reviews_bp
 from blueprints.watchlist_api import watchlist_bp
+from cli.management import register_cli_commands
 from config import Config
 from database import db
 from models import Movie, User, UserPreference, UserRating, ViewingHistory, Watchlist
@@ -81,6 +83,8 @@ def create_app(test_config=None):
     app.register_blueprint(recommendations_bp)
     app.register_blueprint(profile_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(experiments_bp)
+    register_cli_commands(app)
     register_error_handlers(app)
 
     @login_manager.unauthorized_handler

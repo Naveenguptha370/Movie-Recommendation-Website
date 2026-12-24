@@ -9,7 +9,6 @@ from tests.conftest import register
 
 
 def test_experiments_blueprint_quiz_variant_and_export(app):
-    app.register_blueprint(experiments_bp)
     client = app.test_client()
 
     quiz = client.post(
