@@ -33,6 +33,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from blueprints.admin_api import admin_bp
 from blueprints.health_api import health_bp
 from blueprints.movies_api import movies_bp
+from blueprints.pages import pages_bp
 from blueprints.profile_api import profile_bp
 from blueprints.recommendations_api import recommendations_bp
 from blueprints.reviews_api import reviews_bp
@@ -73,6 +74,7 @@ def create_app(test_config=None):
     migrate.init_app(app, db)
     login_manager.login_view = "login_page"
     app.register_blueprint(health_bp)
+    app.register_blueprint(pages_bp)
     app.register_blueprint(movies_bp)
     app.register_blueprint(watchlist_bp)
     app.register_blueprint(reviews_bp)
