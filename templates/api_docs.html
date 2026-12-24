@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/a11y.css') }}">
+
+<section class="container cm-page-header">
+  <h1 class="cm-page-title">CineMatch REST API Reference</h1>
+  <p class="cm-page-subtitle">Self-contained JSON endpoints powered by SQLite, TF-IDF similarity, Collaborative Filtering, and Hybrid Ranking — no paid API keys required.</p>
+</section>
+
+<section class="container cm-stack" style="padding-bottom: 3rem;">
+  <article class="cm-panel">
+    <h2 class="cm-panel-title">Public Discovery & Health</h2>
+    <div class="cm-list-item"><span><code>GET /health</code> &amp; <code>GET /ready</code></span><span class="cm-badge">Liveness &amp; DB Readiness</span></div>
+    <div class="cm-list-item"><span><code>GET /api/v2/movies</code></span><span class="cm-badge">Multi-facet filter, sort &amp; pagination</span></div>
+    <div class="cm-list-item"><span><code>GET /api/autocomplete?q=...</code></span><span class="cm-badge">Fuzzy title &amp; director suggestions</span></div>
+    <div class="cm-list-item"><span><code>GET /api/genres</code> &amp; <code>GET /api/collections</code></span><span class="cm-badge">ETag-cached facets &amp; collections</span></div>
+    <div class="cm-list-item"><span><code>GET /api/movies/&lt;id&gt;/similar</code></span><span class="cm-badge">TF-IDF cosine similarity</span></div>
+    <div class="cm-list-item"><span><code>GET /api/movies/&lt;id&gt;/reviews</code></span><span class="cm-badge">Community reviews</span></div>
+  </article>
+
+  <article class="cm-panel">
+    <h2 class="cm-panel-title">Personalized &amp; Authenticated</h2>
+    <div class="cm-list-item"><span><code>GET /api/v2/recommendations</code></span><span class="cm-badge cm-badge-info">Hybrid / Content / CF + Explanations</span></div>
+    <div class="cm-list-item"><span><code>POST /api/recommendations/feedback</code></span><span class="cm-badge">Click, Save, Dismiss telemetry</span></div>
+    <div class="cm-list-item"><span><code>GET / POST / DELETE /api/favorites</code></span><span class="cm-badge">Favorite movies</span></div>
+    <div class="cm-list-item"><span><code>GET / POST / DELETE /api/lists</code></span><span class="cm-badge">Custom themed movie lists</span></div>
+    <div class="cm-list-item"><span><code>GET /api/watchlist/export.csv</code></span><span class="cm-badge">CSV export</span></div>
+    <div class="cm-list-item"><span><code>GET /api/profile/taste</code> &amp; <code>GET /api/profile/export</code></span><span class="cm-badge">Taste analytics &amp; JSON export</span></div>
+    <div class="cm-list-item"><span><code>GET / POST /api/notifications</code></span><span class="cm-badge">In-app notifications</span></div>
+  </article>
+
+  <article class="cm-panel">
+    <h2 class="cm-panel-title">Administrator</h2>
+    <div class="cm-list-item"><span><code>GET /api/admin/analytics</code></span><span class="cm-badge cm-badge-accent">Platform, catalog &amp; CTR metrics</span></div>
+    <div class="cm-list-item"><span><code>GET /api/admin/quality-audit</code></span><span class="cm-badge cm-badge-accent">Coverage &amp; diversity evaluation</span></div>
+    <div class="cm-list-item"><span><code>POST /api/admin/movies/bulk</code></span><span class="cm-badge cm-badge-accent">Bulk catalog upsert (up to 200)</span></div>
+    <div class="cm-list-item"><span><code>GET / POST /api/admin/moderation/reports</code></span><span class="cm-badge cm-badge-accent">Review moderation queue</span></div>
+    <div class="cm-list-item"><span><code>GET /api/admin/audit</code> &amp; <code>POST /api/admin/cache/clear</code></span><span class="cm-badge cm-badge-accent">Audit logs &amp; cache control</span></div>
+  </article>
+</section>
+{% endblock %}
