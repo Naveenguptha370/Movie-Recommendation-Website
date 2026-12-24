@@ -13,6 +13,11 @@ from models.engagement import (
 from models.movie import (
     Movie,
 )
+from models.reviews import (
+    MovieReview,
+    ReviewReport,
+    ReviewVote,
+)
 from models.user import (
     User,
     UserPreference,
@@ -21,6 +26,9 @@ from models.user import (
 
 __all__ = [
     "Movie",
+    "MovieReview",
+    "ReviewReport",
+    "ReviewVote",
     "User",
     "UserFavorite",
     "UserList",
