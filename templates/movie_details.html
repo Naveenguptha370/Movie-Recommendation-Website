@@ -1,6 +1,66 @@
 {% extends "base.html" %}
 {% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/a11y.css') }}">
+
 <section class="movie-detail container" data-movie-detail data-movie-id="{{ movie_id }}">
   <div class="detail-loading"><span class="spinner"></span><span>Finding the details...</span></div>
 </section>
+
+<section class="container cm-stack" style="padding: 1.5rem 0 3rem;">
+  <div class="cm-row">
+    <button type="button" class="button button-outline" id="favorite-toggle-btn">Add to Favorites ♡</button>
+    <a class="button button-outline" href="{{ url_for('pages.collections_page') }}">Browse Collections</a>
+  </div>
+
+  <article class="cm-panel">
+    <h2 class="cm-panel-title">Similar Movies (TF-IDF)</h2>
+    <div class="cm-row" id="similar-movies-chips" style="margin-top: 0.75rem;"></div>
+  </article>
+
+  <div class="cm-split-layout">
+    <article class="cm-panel">
+      <h2 class="cm-panel-title">Community Reviews</h2>
+      <div class="cm-stack" id="movie-reviews-list" style="margin-top: 1rem;"></div>
+    </article>
+
+    <aside class="cm-panel">
+      <h2 class="cm-panel-title">Write a Review</h2>
+      <form id="movie-review-form" class="cm-stack" style="margin-top: 1rem;">
+        <div>
+          <label for="rev-title">Headline</label>
+          <input id="rev-title" name="title" class="input" required minlength="3" maxlength="120" placeholder="Summarize your take">
+        </div>
+        <div>
+          <label for="rev-body">Review</label>
+          <textarea id="rev-body" name="body" class="input" rows="4" required minlength="15" maxlength="4000" placeholder="Share what stood out..."></textarea>
+        </div>
+        <label class="cm-row">
+          <input type="checkbox" name="contains_spoilers">
+          <span>Contains spoilers</span>
+        </label>
+        <button type="submit" class="button button-primary">Publish Review</button>
+      </form>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/a11y.js') }}"></script>
+<script src="{{ url_for('static', filename='js/reviews.js') }}"></script>
+<script src="{{ url_for('static', filename='js/movie_interactions.js') }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const movieId = {{ movie_id | int }};
+    CineMovieInteractions.initFavoriteToggle(movieId, "favorite-toggle-btn");
+    CineMovieInteractions.loadSimilarMovies(movieId, "similar-movies-chips");
+    CineReviews.initMovieReviews(movieId, "movie-reviews-list", "movie-review-form");
+  });
+</script>
 {% endblock %}
