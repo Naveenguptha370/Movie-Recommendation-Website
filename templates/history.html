@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/a11y.css') }}">
+
+<section class="container cm-page-header">
+  <div class="cm-page-header-row">
+    <div>
+      <h1 class="cm-page-title">Viewing & Recommendation History</h1>
+      <p class="cm-page-subtitle">Review films you recently explored and inspect how CineMatch ranked recommendations for you.</p>
+    </div>
+    <button type="button" class="button button-outline" id="clear-history-btn">Clear Viewing History</button>
+  </div>
+</section>
+
+<section class="container cm-grid cm-grid-2" style="padding-bottom: 3rem;">
+  <article class="cm-panel">
+    <div class="cm-panel-header">
+      <h2 class="cm-panel-title">Recently Viewed Movies</h2>
+    </div>
+    <div id="viewing-history-list"></div>
+  </article>
+
+  <article class="cm-panel">
+    <div class="cm-panel-header">
+      <h2 class="cm-panel-title">Recommendation Log</h2>
+    </div>
+    <div id="rec-history-list"></div>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/a11y.js') }}"></script>
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}
