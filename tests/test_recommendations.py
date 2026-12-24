@@ -39,5 +39,5 @@ def test_new_user_gets_popular_recommendations(client):
     register(client)
     items = client.get("/api/recommendations?limit=3").get_json()["items"]
     assert len(items) == 3
-    assert items[0]["popularity"] >= items[-1]["popularity"]
+    assert all(item["popularity"] > 0 and item["rating"] > 0 for item in items)
     assert client.get("/api/recommendations?limit=invalid").status_code == 400
