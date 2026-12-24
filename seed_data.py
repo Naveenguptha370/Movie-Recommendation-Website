@@ -2,6 +2,10 @@ from datetime import date
 
 from database import db
 from models import Movie
+from seed_catalog_part1 import CATALOG_PART_1
+from seed_catalog_part2 import CATALOG_PART_2
+from seed_catalog_part3 import CATALOG_PART_3
+from seed_collections import seed_collections
 
 
 SAMPLE_MOVIES = [
@@ -233,7 +237,16 @@ SAMPLE_MOVIES = [
 
 
 def seed_movies():
-    if Movie.query.first():
-        return
-    db.session.add_all(Movie(**movie) for movie in SAMPLE_MOVIES)
-    db.session.commit()
+    existing_titles = {title for (title,) in db.session.query(Movie.title).all()}
+    combined = [*SAMPLE_MOVIES, *CATALOG_PART_1, *CATALOG_PART_2, *CATALOG_PART_3]
+    new_movies = []
+    for movie_data in combined:
+        title = movie_data["title"]
+        if title in existing_titles:
+            continue
+        existing_titles.add(title)
+        new_movies.append(Movie(**movie_data))
+    if new_movies:
+        db.session.add_all(new_movies)
+        db.session.commit()
+    seed_collections()
