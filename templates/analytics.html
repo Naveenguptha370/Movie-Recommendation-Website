@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/a11y.css') }}">
+
+<section class="container cm-page-header">
+  <div class="cm-page-header-row">
+    <div>
+      <h1 class="cm-page-title">Platform & Recommendation Analytics</h1>
+      <p class="cm-page-subtitle">Real-time catalog metrics, recommendation engagement, cache hit rates, and review moderation.</p>
+    </div>
+    <div class="cm-row">
+      <button type="button" class="button button-outline" id="run-quality-audit-btn">Run Quality Audit</button>
+      <button type="button" class="button button-primary" id="clear-cache-btn">Flush Cache</button>
+    </div>
+  </div>
+</section>
+
+<section class="container cm-stack" style="padding-bottom: 3rem;">
+  <div class="cm-grid cm-grid-4">
+    <div class="cm-kpi-card"><div class="cm-kpi-label">Catalog Movies</div><div class="cm-kpi-value" id="adm-movies">—</div></div>
+    <div class="cm-kpi-card"><div class="cm-kpi-label">Members</div><div class="cm-kpi-value" id="adm-users">—</div></div>
+    <div class="cm-kpi-card"><div class="cm-kpi-label">Engagement Rate</div><div class="cm-kpi-value" id="adm-ctr">—</div></div>
+    <div class="cm-kpi-card"><div class="cm-kpi-label">Cache Hit Rate</div><div class="cm-kpi-value" id="adm-cache">—</div></div>
+  </div>
+
+  <div class="cm-grid cm-grid-2">
+    <article class="cm-panel">
+      <h2 class="cm-panel-title">Catalog Genre Breakdown</h2>
+      <div id="adm-genre-bars" style="margin-top: 1rem;"></div>
+    </article>
+    <article class="cm-panel">
+      <h2 class="cm-panel-title">Catalog by Decade</h2>
+      <div class="cm-chart-box" id="adm-decade-chart"></div>
+    </article>
+  </div>
+
+  <article class="cm-panel">
+    <div class="cm-panel-header">
+      <h2 class="cm-panel-title">Open Moderation Reports</h2>
+      <span class="cm-badge cm-badge-accent" id="adm-quality-summary">Quality Audit: Ready</span>
+    </div>
+    <div id="adm-reports-list"></div>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}
