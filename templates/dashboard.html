@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/a11y.css') }}">
+
+<section class="container cm-page-header">
+  <div class="cm-page-header-row">
+    <div>
+      <h1 class="cm-page-title">Your Cinema Dashboard</h1>
+      <p class="cm-page-subtitle">Personal taste analytics, curated recommendations with explanations, and recent notifications.</p>
+    </div>
+    <div class="cm-row">
+      <a class="button button-outline" href="{{ url_for('pages.lists_page') }}">My Lists</a>
+      <a class="button button-outline" href="{{ url_for('pages.history_page') }}">History</a>
+      <a class="button button-primary" href="/api/profile/export" download="cinematch_export.json">Export Data</a>
+    </div>
+  </div>
+</section>
+
+<section class="container cm-stack" style="padding-bottom: 3rem;">
+  <div class="cm-grid cm-grid-4" id="dashboard-kpis">
+    <div class="cm-kpi-card"><div class="cm-kpi-label">Rated Films</div><div class="cm-kpi-value" id="kpi-ratings">—</div></div>
+    <div class="cm-kpi-card"><div class="cm-kpi-label">Watchlist</div><div class="cm-kpi-value" id="kpi-watchlist">—</div></div>
+    <div class="cm-kpi-card"><div class="cm-kpi-label">Favorites</div><div class="cm-kpi-value" id="kpi-favorites">—</div></div>
+    <div class="cm-kpi-card"><div class="cm-kpi-label">Watch Hours</div><div class="cm-kpi-value" id="kpi-hours">—</div></div>
+  </div>
+
+  <div class="cm-grid cm-grid-2">
+    <article class="cm-panel">
+      <div class="cm-panel-header">
+        <h2 class="cm-panel-title">Top Genre Affinity</h2>
+        <span class="cm-badge cm-badge-info" id="avg-rating-badge">Avg: —</span>
+      </div>
+      <div id="taste-genre-bars"></div>
+    </article>
+    <article class="cm-panel">
+      <div class="cm-panel-header">
+        <h2 class="cm-panel-title">Your Rating Distribution</h2>
+        <span class="cm-badge">1–5 Stars</span>
+      </div>
+      <div class="cm-chart-box" id="rating-dist-chart"></div>
+    </article>
+  </div>
+
+  <div class="cm-split-layout">
+    <article class="cm-panel">
+      <div class="cm-panel-header">
+        <h2 class="cm-panel-title">Explainable Recommendations</h2>
+        <div class="cm-row">
+          <label class="cm-sr-only" for="algo-select">Algorithm</label>
+          <select id="algo-select" class="input" aria-label="Recommendation algorithm">
+            <option value="hybrid">Hybrid Ensemble</option>
+            <option value="content">Content-Based (TF-IDF)</option>
+            <option value="collaborative">Collaborative Filtering</option>
+          </select>
+        </div>
+      </div>
+      <div class="cm-stack" id="dashboard-recs-list"></div>
+    </article>
+
+    <aside class="cm-panel">
+      <div class="cm-panel-header">
+        <h2 class="cm-panel-title">Notifications</h2>
+        <button type="button" class="button button-small button-outline" id="mark-all-read-btn">Mark all read</button>
+      </div>
+      <div id="dashboard-notifications"></div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/a11y.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
