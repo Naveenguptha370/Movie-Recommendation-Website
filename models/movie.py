@@ -23,6 +23,10 @@ class Movie(db.Model):
     director = db.Column(db.String(255), nullable=False, default="")
     cast_members = db.Column(db.JSON, nullable=False, default=list)
     trailer_url = db.Column(db.String(1024), nullable=False, default="")
+    language = db.Column(db.String(12), nullable=False, default="en", server_default="en", index=True)
+    tagline = db.Column(db.String(280), nullable=False, default="", server_default="")
+    keywords = db.Column(db.JSON, nullable=False, default=list)
+    maturity_rating = db.Column(db.String(16), nullable=False, default="PG-13", server_default="PG-13")
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
 
     watchlist_entries = db.relationship(
@@ -56,6 +60,10 @@ class Movie(db.Model):
             "director": self.director,
             "cast": self.cast_members or [],
             "trailer_url": self.trailer_url,
+            "language": self.language or "en",
+            "tagline": self.tagline or "",
+            "keywords": self.keywords or [],
+            "maturity_rating": self.maturity_rating or "PG-13",
             "average_user_rating": average_user_rating,
             "rating_count": rating_count or 0,
             "user_rating": user_rating,
