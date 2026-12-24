@@ -1,6 +1,9 @@
 """CineMatch SQLAlchemy data models package."""
 
 from models.analytics import (
+    RecommendationFeedback,
+    RecommendationLog,
+    SearchHistory,
     ViewingHistory,
 )
 from models.engagement import (
@@ -27,8 +30,11 @@ from models.user import (
 __all__ = [
     "Movie",
     "MovieReview",
+    "RecommendationFeedback",
+    "RecommendationLog",
     "ReviewReport",
     "ReviewVote",
+    "SearchHistory",
     "User",
     "UserFavorite",
     "UserList",
