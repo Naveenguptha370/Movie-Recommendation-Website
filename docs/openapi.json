@@ -1,0 +1,27 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CineMatch Movie Recommendation API",
+    "version": "2.0.0",
+    "description": "Self-contained movie discovery, hybrid recommendation, review, and analytics API with zero paid external APIs."
+  },
+  "paths": {
+    "/health": { "get": { "summary": "Liveness probe", "responses": { "200": { "description": "OK" } } } },
+    "/ready": { "get": { "summary": "Database readiness probe", "responses": { "200": { "description": "Ready" }, "503": { "description": "Degraded" } } } },
+    "/api/v2/movies": { "get": { "summary": "Multi-facet movie discovery with pagination", "responses": { "200": { "description": "Paginated movie list" } } } },
+    "/api/autocomplete": { "get": { "summary": "Fuzzy title and director autocomplete", "responses": { "200": { "description": "Suggestions" } } } },
+    "/api/genres": { "get": { "summary": "ETag-cached genre facets", "responses": { "200": { "description": "Genre counts" } } } },
+    "/api/collections": { "get": { "summary": "ETag-cached curated collections", "responses": { "200": { "description": "Collections" } } } },
+    "/api/movies/{movie_id}/similar": { "get": { "summary": "TF-IDF similar movies", "responses": { "200": { "description": "Similar movies" } } } },
+    "/api/v2/recommendations": { "get": { "summary": "Explainable hybrid recommendations", "responses": { "200": { "description": "Ranked picks" } } } },
+    "/api/recommendations/feedback": { "post": { "summary": "Record recommendation click/save/dismiss feedback", "responses": { "201": { "description": "Recorded" } } } },
+    "/api/cold-start/quiz": { "post": { "summary": "Mood/era/pace onboarding quiz recommendations", "responses": { "200": { "description": "Quiz results" } } } },
+    "/api/favorites": { "get": { "summary": "List favorite movies" }, "post": { "summary": "Add favorite movie" } },
+    "/api/lists": { "get": { "summary": "List custom movie lists" }, "post": { "summary": "Create custom movie list" } },
+    "/api/movies/{movie_id}/reviews": { "get": { "summary": "List movie reviews" }, "post": { "summary": "Create or update movie review" } },
+    "/api/profile/taste": { "get": { "summary": "User genre taste breakdown" } },
+    "/api/profile/export": { "get": { "summary": "Portable user data JSON export" } },
+    "/api/admin/analytics": { "get": { "summary": "Admin platform and CTR analytics" } },
+    "/api/admin/quality-audit": { "get": { "summary": "Offline coverage and diversity audit" } }
+  }
+}
