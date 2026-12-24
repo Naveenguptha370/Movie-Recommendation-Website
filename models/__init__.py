@@ -6,6 +6,10 @@ from models.analytics import (
     SearchHistory,
     ViewingHistory,
 )
+from models.collections import (
+    Collection,
+    CollectionMovie,
+)
 from models.engagement import (
     UserFavorite,
     UserList,
@@ -21,6 +25,11 @@ from models.reviews import (
     ReviewReport,
     ReviewVote,
 )
+from models.security_models import (
+    AuditLog,
+    Notification,
+    UserSession,
+)
 from models.user import (
     User,
     UserPreference,
@@ -28,8 +37,12 @@ from models.user import (
 )
 
 __all__ = [
+    "AuditLog",
+    "Collection",
+    "CollectionMovie",
     "Movie",
     "MovieReview",
+    "Notification",
     "RecommendationFeedback",
     "RecommendationLog",
     "ReviewReport",
@@ -41,6 +54,7 @@ __all__ = [
     "UserListItem",
     "UserPreference",
     "UserRating",
+    "UserSession",
     "ViewingHistory",
     "Watchlist",
     "utc_now",
