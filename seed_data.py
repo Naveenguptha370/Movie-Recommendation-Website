@@ -5,6 +5,8 @@ from models import Movie
 from seed_catalog_part1 import CATALOG_PART_1
 from seed_catalog_part2 import CATALOG_PART_2
 from seed_catalog_part3 import CATALOG_PART_3
+from seed_catalog_part4 import CATALOG_PART_4
+from seed_catalog_part5 import CATALOG_PART_5
 from seed_collections import seed_collections
 
 
@@ -238,7 +240,14 @@ SAMPLE_MOVIES = [
 
 def seed_movies():
     existing_titles = {title for (title,) in db.session.query(Movie.title).all()}
-    combined = [*SAMPLE_MOVIES, *CATALOG_PART_1, *CATALOG_PART_2, *CATALOG_PART_3]
+    combined = [
+        *SAMPLE_MOVIES,
+        *CATALOG_PART_1,
+        *CATALOG_PART_2,
+        *CATALOG_PART_3,
+        *CATALOG_PART_4,
+        *CATALOG_PART_5,
+    ]
     new_movies = []
     for movie_data in combined:
         title = movie_data["title"]
