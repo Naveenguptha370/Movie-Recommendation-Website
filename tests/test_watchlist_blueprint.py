@@ -5,7 +5,6 @@ from tests.conftest import register
 
 
 def test_watchlist_blueprint_favorites_lists_and_export(app):
-    app.register_blueprint(watchlist_bp)
     client = app.test_client()
     register(client, username="wl_bp_user", email="wl_bp@example.com")
 

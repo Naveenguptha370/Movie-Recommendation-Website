@@ -5,7 +5,6 @@ from tests.conftest import register
 
 
 def test_reviews_blueprint_crud_vote_and_report(app):
-    app.register_blueprint(reviews_bp)
     author_client = app.test_client()
     register(author_client, username="rev_bp_1", email="rev_bp_1@example.com")
 

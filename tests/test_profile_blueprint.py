@@ -7,7 +7,6 @@ from tests.conftest import register
 
 
 def test_profile_blueprint_taste_history_export_and_notifications(app):
-    app.register_blueprint(profile_bp)
     client = app.test_client()
     register(client, username="prof_bp", email="prof_bp@example.com")
 

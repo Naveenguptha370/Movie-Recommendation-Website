@@ -5,7 +5,6 @@ from tests.conftest import register
 
 
 def test_recommendations_blueprint_v2_history_and_feedback(app):
-    app.register_blueprint(recommendations_bp)
     client = app.test_client()
     register(client, username="rec_bp_user", email="rec_bp@example.com")
 
