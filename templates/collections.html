@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/a11y.css') }}">
+
+<section class="container cm-page-header">
+  <h1 class="cm-page-title">Curated Collections</h1>
+  <p class="cm-page-subtitle">Handpicked thematic collections across science fiction, thrillers, animation, documentaries, and world cinema.</p>
+</section>
+
+<section class="container cm-stack" id="collections-grid" style="padding-bottom: 3rem;"></section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+<script src="{{ url_for('static', filename='js/collections.js') }}"></script>
+{% endblock %}
